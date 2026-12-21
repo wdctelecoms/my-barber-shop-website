@@ -1,0 +1,11 @@
+[functions.create-booking]
+verify_jwt = false
+
+[functions.manage-guest-booking]
+verify_jwt = false
+
+[functions.booking-reminders]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false

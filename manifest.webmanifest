@@ -1,0 +1,18 @@
+{
+  "name": "High Stars Barbershop",
+  "short_name": "High Stars",
+  "description": "Book High Stars Barbershop in Mtendere East, Lusaka.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A192F",
+  "theme_color": "#0A192F",
+  "icons": [
+    {
+      "src": "/high-stars-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

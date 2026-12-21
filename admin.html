@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="high-stars-logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Owner Dashboard | High Stars Barbershop</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header"><div class="container nav">
+    <a class="logo" href="index.html" aria-label="High Stars Barbershop home"></a>
+    <nav class="links" id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="booking.html">Book</a><a href="admin.html" aria-current="page">Owner dashboard</a></nav>
+    <button class="menu" type="button" aria-label="Open menu" onclick="nav.classList.toggle('open')">MENU</button>
+  </div></header>
+  <main>
+    <section class="hero compact"><div class="container page-title"><div class="eyebrow">Owner tools</div><h1>Today at High Stars.</h1><p>Bookings, services and shop availability.</p></div></section>
+    <section class="section"><div class="container admin-layout">
+      <div id="admin-message" class="form-message" role="status" aria-live="polite"></div>
+      <div id="admin-login" class="card"><h2>Owner sign-in required</h2><p>Sign in with your owner account to open the dashboard.</p><a class="btn primary" href="account.html?next=admin.html">Sign in</a></div>
+      <section id="admin-content" hidden>
+        <section class="admin-section"><div class="account-toolbar"><h2>Today's bookings</h2><button id="admin-sign-out" class="btn secondary" type="button">Sign out</button></div><div id="today-bookings" class="booking-list"></div></section>
+        <div class="admin-columns">
+          <section class="card booking-form"><h2>Services & prices</h2><div id="service-editor"></div></section>
+          <section class="card booking-form"><h2>Working hours</h2><p class="muted small">No appointment times are offered until hours are saved.</p><div id="hours-editor"></div></section>
+        </div>
+        <div class="admin-columns">
+          <section class="card booking-form"><h2>Add a barber</h2><form id="barber-form"><label for="barber-name">Barber name</label><input id="barber-name" required maxlength="100"><button class="btn primary" type="submit">Add barber</button></form><div id="barber-list"></div></section>
+          <section class="card booking-form"><h2>Add a day off</h2><form id="time-off-form"><label for="time-off-barber">Barber</label><select id="time-off-barber"><option value="">Entire shop</option></select><label for="time-off-date">Date</label><input id="time-off-date" type="date" required><label for="time-off-reason">Reason (optional)</label><input id="time-off-reason" maxlength="160"><button class="btn primary" type="submit">Save day off</button></form><div id="time-off-list" class="booking-list"></div></section>
+        </div>
+        <section class="card booking-form"><h2>Add a walk-in</h2><form id="walk-in-form" class="admin-walkin">
+          <label for="walk-in-name">Customer name</label><input id="walk-in-name" required maxlength="100">
+          <label for="walk-in-phone">Phone</label><input id="walk-in-phone" type="tel" required maxlength="32">
+          <label for="walk-in-service">Service</label><select id="walk-in-service" required></select>
+          <label for="walk-in-barber">Barber (optional)</label><select id="walk-in-barber"></select>
+          <p class="muted small">Walk-ins start now and are assigned only if the barber is open and free for the full service.</p>
+          <button class="btn primary" type="submit">Start walk-in</button>
+        </form></section>
+      </section>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container">© 2026 <strong>High Stars Barbershop</strong> · Mtendere East, Lusaka</div> · <a href="privacy.html">Privacy</a></footer>
+  <script type="module" src="js/admin.js"></script><script type="module" src="js/pwa.js"></script>
+</body>
+</html>

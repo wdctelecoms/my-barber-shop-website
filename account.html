@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Manage your High Stars Barbershop appointments and preferences.">
+  <link rel="icon" type="image/svg+xml" href="high-stars-logo.svg">
+  <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://highstarbarbershop.vercel.app/account.html"><link rel="manifest" href="manifest.webmanifest">
+  <title>My Bookings | High Stars Barbershop</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header"><div class="container nav">
+    <a class="logo" href="index.html" aria-label="High Stars Barbershop home"></a>
+    <nav class="links" id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="booking.html">Book</a><a href="account.html" aria-current="page">My bookings</a></nav>
+    <button class="menu" type="button" aria-label="Open menu" onclick="nav.classList.toggle('open')">MENU</button>
+  </div></header>
+  <main>
+    <section class="hero compact"><div class="container page-title"><div class="eyebrow">Customer account</div><h1>Your visits, all in one place.</h1><p>Sign in with a one-time email or phone code to manage your appointments.</p></div></section>
+    <section class="section"><div class="container" style="max-width:850px">
+      <form id="login-form" class="card booking-form">
+        <div id="account-message" class="form-message" role="status" aria-live="polite"></div>
+        <label for="login-method">Sign in using</label>
+        <select id="login-method"><option value="email">Email</option><option value="phone">Phone / SMS</option></select>
+        <label id="login-label" for="login-contact">Email address</label>
+        <input id="login-contact" required autocomplete="email" placeholder="you@example.com">
+        <label id="code-label" for="login-code" hidden>One-time code</label>
+        <input id="login-code" inputmode="numeric" autocomplete="one-time-code" hidden>
+        <button id="login-submit" class="btn primary" type="submit">Send sign-in code</button>
+        <p class="muted small">Phone sign-in requires SMS OTP to be enabled for your Supabase project. Booking as a guest is always available.</p>
+      </form>
+      <section id="account-content" hidden>
+        <div class="account-toolbar"><h2>My bookings</h2><button id="sign-out" class="btn secondary" type="button">Sign out</button></div>
+        <div id="upcoming-bookings" class="booking-list"></div>
+        <h2>Past bookings</h2>
+        <div id="past-bookings" class="booking-list"></div>
+        <form id="preferences-form" class="card booking-form">
+          <h2>Your preferences</h2>
+          <label for="preferred-service">Preferred service</label><select id="preferred-service"></select>
+          <label for="preferred-barber">Preferred barber</label><select id="preferred-barber"></select>
+          <button class="btn primary" type="submit">Save preferences</button>
+        </form>
+        <div class="card account-delete">
+          <h2>Privacy</h2>
+          <p>Deleting your account permanently removes your profile and disconnects it from your booking history.</p>
+          <button id="delete-account" class="btn danger" type="button">Delete my account</button>
+        </div>
+      </section>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container">© 2026 <strong>High Stars Barbershop</strong> · Mtendere East, Lusaka</div> · <a href="privacy.html">Privacy</a></footer>
+  <script type="module" src="js/account.js"></script><script type="module" src="js/pwa.js"></script>
+</body>
+</html>
