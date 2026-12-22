@@ -1,11 +1,9 @@
-const CACHE_NAME = 'high-stars-static-v1';
+const CACHE_NAME = 'high-stars-static-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/booking.html',
   '/services.html',
-  '/account.html',
-  '/admin.html',
   '/privacy.html',
   '/offline.html',
   '/styles.css',
@@ -15,9 +13,7 @@ const CORE_ASSETS = [
   '/js/supabase.js',
   '/js/services.js',
   '/js/services-page.js',
-  '/js/booking.js',
-  '/js/account.js',
-  '/js/admin.js'
+  '/js/booking.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,31 +36,30 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   if (request.mode === 'navigate') {
+    const isPrivatePage = ['/admin.html', '/account.html'].includes(url.pathname);
     event.respondWith(
       fetch(request).then((response) => {
-        if (!url.search) {
+        if (response.ok && !isPrivatePage && !url.search) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
         return response;
       }).catch(async () => (
-        (!url.search && await caches.match(request))
+        (!isPrivatePage && !url.search && await caches.match(request))
         || await caches.match('/offline.html')
       ))
     );
     return;
   }
 
+  // Prefer fresh application code and styles. Use the cache only when offline.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
-      return cached || network;
-    })
+    fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    }).catch(async () => await caches.match(request))
   );
 });
