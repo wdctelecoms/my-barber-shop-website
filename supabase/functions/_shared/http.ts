@@ -31,7 +31,7 @@ export function getAdminClient(): SupabaseClient {
 
 export async function getRequestUser(request: Request, admin: SupabaseClient) {
   const authorization = request.headers.get('authorization');
-  const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+  const token = authorization?.match(/^Bearer\\s+(.+)$/i)?.[1];
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
   if (!token || !anonKey || token === anonKey) return null;
 
@@ -66,6 +66,16 @@ export async function hmacRateKey(value: string): Promise<string> {
   return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * Store Zambian phone numbers in one canonical E.164 format.
+ * Local 0XXXXXXXXX and 260XXXXXXXXX forms are normalized to +260XXXXXXXXX.
+ * Other international numbers must include their leading + country code.
+ */
 export function normalizedPhone(value: string): string {
-  return value.replace(/[()\s-]/g, '');
+  const compact = value.trim().replace(/[()\\s-]/g, '');
+  if (/^0[0-9]{9}$/.test(compact)) return `+260${compact.slice(1)}`;
+  if (/^260[0-9]{9}$/.test(compact)) return `+${compact}`;
+  if (/^\\+260[0-9]{9}$/.test(compact)) return compact;
+  if (/^\\+[1-9][0-9]{6,14}$/.test(compact)) return compact;
+  return '';
 }
