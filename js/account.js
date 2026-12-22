@@ -13,6 +13,7 @@ const accountContent = document.getElementById('account-content');
 let codeSent = false;
 let shop;
 let bookingsChannel;
+let customerId;
 
 function showMessage(text, kind = '') {
   accountMessage.textContent = text;
@@ -118,21 +119,6 @@ function makeBookingCard(booking, upcoming) {
       if (error) throw error;
       showMessage('Your new time is requested and pending confirmation.', 'success');
       await loadBookings();
-      if (bookingsChannel) await client.removeChannel(bookingsChannel);
-      bookingsChannel = client.channel(`customer-bookings-${user.id}`)
-        .on('postgres_changes', {
-          event: '*',
-          schema: 'public',
-          table: 'bookings',
-          filter: `customer_id=eq.${user.id}`
-        }, () => {
-          loadBookings().catch((loadError) => showMessage(loadError.message, 'error'));
-        })
-        .subscribe((status) => {
-          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-            showMessage('Live booking updates are unavailable; refresh to see changes.', 'warning');
-          }
-        });
     } catch (error) {
       showMessage(error.message || 'Could not reschedule this booking.', 'error');
     } finally {
@@ -187,6 +173,7 @@ async function loadBookings() {
 async function showAccount(user) {
   loginForm.hidden = true;
   accountContent.hidden = false;
+  customerId = user.id;
   try {
     const client = await getSupabase();
     const { data: profile, error } = await client
@@ -212,6 +199,21 @@ async function showAccount(user) {
     document.getElementById('preferred-service').value = preferences?.preferred_service_id || '';
     document.getElementById('preferred-barber').value = preferences?.preferred_barber_id || '';
     await loadBookings();
+    if (bookingsChannel) await client.removeChannel(bookingsChannel);
+    bookingsChannel = client.channel(`customer-bookings-${customerId}`)
+      .on('postgres_changes', {
+        event: '*',
+        schema: 'public',
+        table: 'bookings',
+        filter: `customer_id=eq.${customerId}`
+      }, () => {
+        loadBookings().catch((loadError) => showMessage(loadError.message, 'error'));
+      })
+      .subscribe((status) => {
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          showMessage('Live booking updates are unavailable; refresh to see changes.', 'warning');
+        }
+      });
   } catch (error) {
     showMessage(error.message || 'Could not load your account.', 'error');
   }
