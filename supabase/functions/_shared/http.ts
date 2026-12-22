@@ -31,14 +31,14 @@ export function getAdminClient(): SupabaseClient {
 
 export async function getRequestUser(request: Request, admin: SupabaseClient) {
   const authorization = request.headers.get('authorization');
-  const token = authorization?.match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
   if (!token || !anonKey || token === anonKey) return null;
 
   const url = Deno.env.get('SUPABASE_URL');
   if (!url) throw new Error('Server booking configuration is incomplete.');
   const userClient = createClient(url, anonKey, {
-    global: { headers: { Authorization: `Bearer ${token}` } },
+    global: { headers: { Authorization: \`Bearer \${token}\` } },
     auth: { autoRefreshToken: false, persistSession: false },
   });
   const { data, error } = await userClient.auth.getUser(token);
@@ -72,10 +72,10 @@ export async function hmacRateKey(value: string): Promise<string> {
  * Other international numbers must include their leading + country code.
  */
 export function normalizedPhone(value: string): string {
-  const compact = value.trim().replace(/[()\\s-]/g, '');
-  if (/^0[0-9]{9}$/.test(compact)) return `+260${compact.slice(1)}`;
-  if (/^260[0-9]{9}$/.test(compact)) return `+${compact}`;
-  if (/^\\+260[0-9]{9}$/.test(compact)) return compact;
-  if (/^\\+[1-9][0-9]{6,14}$/.test(compact)) return compact;
+  const compact = value.trim().replace(/[()\s-]/g, '');
+  if (/^0[0-9]{9}$/.test(compact)) return \`+260\${compact.slice(1)}\`;
+  if (/^260[0-9]{9}$/.test(compact)) return \`+\${compact}\`;
+  if (/^\+260[0-9]{9}$/.test(compact)) return compact;
+  if (/^\+[1-9][0-9]{6,14}$/.test(compact)) return compact;
   return '';
 }
