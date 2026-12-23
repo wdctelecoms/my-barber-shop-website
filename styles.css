@@ -140,3 +140,13 @@ summary{font-weight:700}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Contrast and brand-mark correction for the customer account hero. */
+.hero.compact .page-title{position:relative;z-index:2}
+.hero.compact .eyebrow{color:#e2bd70}
+.hero.compact .page-title h1{color:#fffdf8;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.hero.compact .page-title p{color:#e4ded2}
+.logo{width:76px;height:76px;filter:none;box-shadow:none;border-radius:50%;background-size:contain}
+.logo:hover{filter:none;box-shadow:0 0 0 1px rgba(201,164,92,.55),0 5px 20px rgba(201,164,92,.14)}
+@media(max-width:800px){.logo{width:60px;height:60px}}
