@@ -96,12 +96,11 @@ HTML directly from disk will not provide `/api/config`.
 ### 5. Configure scheduled reminders
 
 The `booking-reminders` Edge Function sends consented booking confirmations
-and reminders through the
-provider selected by `SMS_PROVIDER` (`twilio`, `africas_talking`, or
-`whatsapp_cloud`). Add only the chosen provider's credentials as Supabase
-Function secrets. WhatsApp Cloud requires an approved appointment-update
-template configured with three body parameters: customer name, service name
-and appointment time.
+and reminders through the provider selected by `SMS_PROVIDER` (`twilio`,
+`africas_talking`, or `whatsapp_cloud`). Add only the chosen provider's
+credentials as Supabase Function secrets. WhatsApp Cloud requires an approved
+appointment-update template configured with three body parameters: customer
+name, service name and appointment time.
 
 For example, set Twilio secrets with:
 
@@ -123,6 +122,12 @@ are eligible. Confirmation messages are queued when the owner confirms a
 booking; 24-hour and 2-hour reminders are sent near their due times. Failed
 attempts are logged and retried.
 
+**Important:** a notification-consent checkbox is not proof that a phone number
+belongs to the customer. Do not enable automated SMS/WhatsApp dispatch for
+guest bookings until the deployed flow verifies phone ownership and stores
+that verification. This repository currently supports email authentication
+and guest booking without mandatory phone OTP.
+
 ### 6. Run database tests
 
 Install the Supabase CLI, start/link a Supabase database, and run:
@@ -143,18 +148,24 @@ and the database exclusion constraint that rejects overlapping appointments.
 - Booking creation and guest booking management run through Edge Functions.
   Atomic database inserts plus a GiST exclusion constraint prevent concurrent
   double booking.
-- Customer account deletion is available at `account.html`. It removes the
-  Auth profile and anonymizes linked booking contact details.
+- Customer account deletion currently removes the Auth user. Do not represent
+  this as full booking-data anonymization until the database-side deletion
+  behavior is implemented and verified.
 - `privacy.html` explains the contact and reminder data used by the site.
 - `.env.example` lists variable names only. Put secrets in Supabase Function
   secrets; Vercel receives only the public URL and anon key.
-- The service worker caches static pages and assets, never `/api` responses or
-  Supabase booking data. Online booking requires a network connection; the
-  WhatsApp request link remains available when the backend is offline.
+- The service worker caches public static pages and assets only; it does not
+  cache the admin or account pages, API responses, or Supabase booking data.
+  HTML and application assets are refreshed from the network first, with
+  cached public assets used only as an offline fallback.
 
-## Phase roadmap
+## Owner decisions still required before opening public booking
 
-The initial migration covers real bookings, customer/owner tools, services,
-hours, reminders, privacy and PWA support. Queue, payments, loyalty, reviews,
-portfolio uploads, promotions and reports will be introduced in later phase
-migrations. The meaning of the K350 “Booking” item remains unchanged.
+Do not invent or silently publish these business settings:
+
+1. Actual duration for each of the 10 services.
+2. Whether the K350 “Booking” item is a deposit, a booking fee, or a service.
+3. Active barber names and each barber's working days/hours.
+4. Cancellation notice, and how long a pending request may remain unconfirmed.
+
+Until these are confirmed, keep public appointment availability unpublished.

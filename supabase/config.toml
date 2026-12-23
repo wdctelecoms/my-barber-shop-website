@@ -7,5 +7,7 @@ verify_jwt = false
 [functions.booking-reminders]
 verify_jwt = false
 
+# This endpoint performs its own user lookup too, but require a valid JWT at
+# the Edge gateway so unauthenticated requests are rejected before execution.
 [functions.delete-account]
-verify_jwt = false
+verify_jwt = true

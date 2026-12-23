@@ -22,7 +22,8 @@ Deno.serve(async (request) => {
     if (error) throw error;
     return jsonResponse({ deleted: true });
   } catch (error) {
+    // Keep diagnostic details in server logs; never expose database/Auth errors.
     console.error('delete-account failed', error);
-    return jsonResponse({ error: error instanceof Error ? error.message : 'Account deletion failed.' }, 400);
+    return jsonResponse({ error: 'Account deletion failed. Please contact the shop for assistance.' }, 500);
   }
 });
